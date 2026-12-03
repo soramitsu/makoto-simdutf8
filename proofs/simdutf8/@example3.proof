@@ -1,0 +1,26 @@
+-- @goal simdutf8::@example3#d.example.1 sha256:483e3d1488d8cd1739357321233af2e61cb7526c7cb384101378cb354d4387ca
+ukehi_finite
+
+-- @goal simdutf8::@example3#d.example.2 sha256:69dee7cb98a7d69f7964532e44264479cb7458da6ff6b350e91fce1235dcc715
+refine ⟨by decide +kernel, fun _ => rfl, by decide +kernel, by decide +kernel, ?_, ?_, ?_⟩
+· unfold MakotoPkg.m_simdutf8.sf_valid_pair
+  decide +kernel
+· intro h
+  omega
+· refine iff_of_true rfl ⟨by decide +kernel, ?_⟩
+  rw [MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_neg (by decide +kernel)]
+  dsimp only
+  rw [dif_neg (by decide +kernel), dif_neg (by decide +kernel), dif_neg (by decide +kernel), dif_neg (by decide +kernel)]
+  rw [dif_pos (by
+    rw [dif_pos (by
+      rw [dif_pos (by decide +kernel)]
+      unfold MakotoPkg.m_simdutf8.sf_second_ok
+      decide +kernel)]
+    intro i
+    split
+    · have : i = 1 := by unfold MakotoPkg.m_simdutf8.sf_trailing at *; simp [makoto_seq] at *; omega
+      subst i
+      decide +kernel
+    · trivial)]
+  rw [MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_pos (by decide +kernel)]
+  trivial

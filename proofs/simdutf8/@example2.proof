@@ -1,0 +1,7 @@
+-- @goal simdutf8::@example2#d.example.1 sha256:35d81ed8362baa279ebc2dc4146df0a234e7ad5e694edee21029a6443d00c592
+ukehi_finite
+
+-- @goal simdutf8::@example2#d.example.2 sha256:bb95313f864c458285a29c197027e5929c535e8bb16c6251542d711d6fb67293
+intro h
+have bad := h.2.2.1 (by decide +kernel)
+simp [makoto_seq] at bad

@@ -1,0 +1,5 @@
+-- @goal simdutf8::utf8_block#s67.postcondition.1 sha256:2de21cdb6f3000f706aeaeefbfb5d7ca49e8bca1621fc707b65803b937ef60f4
+intros
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_block_ok
+grind

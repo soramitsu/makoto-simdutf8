@@ -1,0 +1,62 @@
+-- @goal simdutf8::utf8_cross_word_and_bounded_tail#s35.assert.1 sha256:260559fbe0aa36c038d560b19914d105d1406e681223cde792ecc35649e9c291
+intros
+expose_names
+subst_vars
+rewrite [h58 (by decide +kernel), h67 (by decide +kernel), h81 (by decide +kernel), h100 (by decide +kernel)]
+have full {d : List Int}
+    (ok : Makoto.Seq.len d = 27 ∧ ∀ j : Int, 0 ≤ j → j < 27 → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255)
+    (i e p w : Int) (span : 0 ≤ i ∧ i + 8 ≤ e ∧ e ≤ 27)
+    (prev : 0 ≤ p ∧ p ≤ 18446744073709551615)
+    (pack : MakotoPkg.m_simdutf8.sf_full_word d i = w) :
+    MakotoPkg.m_simdutf8.sf_scan d i e p ↔
+      MakotoPkg.m_simdutf8.sf_block_ok w p ∧ MakotoPkg.m_simdutf8.sf_scan d (i + 8) e w := by
+  have valid : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255 := by
+    rw [ok.1]
+    exact ok.2
+  rewrite [MakotoPkg.m_simdutf8.sf_scan, dif_pos ⟨⟨valid, prev⟩, by omega⟩, dif_neg (by omega)]
+  dsimp only
+  rewrite [pack]
+  split <;> rename_i hp <;> simp [hp]
+have tail {d : List Int}
+    (ok : Makoto.Seq.len d = 27 ∧ ∀ j : Int, 0 ≤ j → j < 27 → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255)
+    (e p : Int) (span : 25 ≤ e ∧ e ≤ 27)
+    (prev : 0 ≤ p ∧ p ≤ 18446744073709551615) :
+    MakotoPkg.m_simdutf8.sf_scan d (1 + 8 + 8 + 8) e p ↔
+      MakotoPkg.m_simdutf8.sf_block_ok (MakotoPkg.m_simdutf8.sf_padded d (1 + 8 + 8 + 8) e) p := by
+  have valid : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255 := by
+    rw [ok.1]
+    exact ok.2
+  rw [MakotoPkg.m_simdutf8.sf_scan, dif_pos ⟨⟨valid, prev⟩, by omega⟩, dif_pos (by omega)]
+refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+· rewrite [full h52 1 27 0 17302865090707497666 (by decide) (by decide) (by decide +kernel)]
+  refine ⟨by unfold MakotoPkg.m_simdutf8.sf_block_ok; decide +kernel, ?_⟩
+  rewrite [full h52 (1 + 8) 27 17302865090707497666 2314885530824769680 (by decide) (by decide) (by decide +kernel)]
+  refine ⟨by unfold MakotoPkg.m_simdutf8.sf_block_ok; decide +kernel, ?_⟩
+  rewrite [full h52 (1 + 8 + 8) 27 2314885530824769680 16149943586100617248 (by decide) (by decide) (by decide +kernel)]
+  refine ⟨by unfold MakotoPkg.m_simdutf8.sf_block_ok; decide +kernel, ?_⟩
+  rewrite [tail h52 27 16149943586100617248 (by decide) (by decide)]
+  rewrite [MakotoPkg.m_simdutf8.sf_padded, dif_pos ⟨h52.2, by decide +kernel⟩, dif_neg (by decide)]
+  rewrite [MakotoPkg.m_simdutf8.sf_padded, dif_pos ⟨h52.2, by decide +kernel⟩, dif_neg (by decide)]
+  rewrite [MakotoPkg.m_simdutf8.sf_padded, dif_pos ⟨h52.2, by decide +kernel⟩, dif_pos (by decide)]
+  unfold MakotoPkg.m_simdutf8.sf_block_ok
+  decide +kernel
+· rewrite [full h52 1 25 0 17302865090707497666 (by decide) (by decide) (by decide +kernel)]
+  intro hh1
+  rewrite [full h52 (1 + 8) 25 17302865090707497666 2314885530824769680 (by decide) (by decide) (by decide +kernel)] at hh1
+  rewrite [full h52 (1 + 8 + 8) 25 2314885530824769680 16149943586100617248 (by decide) (by decide) (by decide +kernel)] at hh1
+  have final := hh1.2.2.2
+  rewrite [tail h52 25 16149943586100617248 (by decide) (by decide)] at final
+  rewrite [MakotoPkg.m_simdutf8.sf_padded, dif_pos ⟨h52.2, by decide +kernel⟩, dif_pos (by decide)] at final
+  revert final
+  unfold MakotoPkg.m_simdutf8.sf_block_ok
+  decide +kernel
+· rewrite [full h75 1 27 0 17302865090707497666 (by decide) (by decide) (by decide +kernel)]
+  rewrite [full h75 (1 + 8) 27 17302865090707497666 2314885530824769679 (by decide) (by decide) (by decide +kernel)]
+  intro bad
+  have invalid : ¬ MakotoPkg.m_simdutf8.sf_block_ok 2314885530824769679 17302865090707497666 := by unfold MakotoPkg.m_simdutf8.sf_block_ok; decide +kernel
+  exact invalid bad.2.1
+· rewrite [full h94 1 27 0 17591095466859209410 (by decide) (by decide) (by decide +kernel)]
+  rewrite [full h94 (1 + 8) 27 17591095466859209410 2314885530824769680 (by decide) (by decide) (by decide +kernel)]
+  intro bad
+  have invalid : ¬ MakotoPkg.m_simdutf8.sf_block_ok 2314885530824769680 17591095466859209410 := by unfold MakotoPkg.m_simdutf8.sf_block_ok; decide +kernel
+  exact invalid bad.2.1

@@ -1,0 +1,5 @@
+-- @goal simdutf8::invalid_span_and_empty_span#s7.assert.1 sha256:1bd424b8d88d708ae37f47e0490a0aa9b800b51fdcae60148c10dd938b1dccd3
+intros
+expose_names
+subst_vars
+grind

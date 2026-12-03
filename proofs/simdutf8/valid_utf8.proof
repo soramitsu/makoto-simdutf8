@@ -1,0 +1,222 @@
+-- @goal simdutf8::valid_utf8#s7.postcondition.7 sha256:4f55125bcee5e364c1584f8258a3c7b8dce3889c77d1093ce58ed54899f0fffd
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+grind
+
+-- @goal simdutf8::valid_utf8#s9.invariant_preserved.5 sha256:0f3f98cfc5e3c99e95fd8f2895048588fa86a375fd29dd53e3feeb42610b719f
+intros
+grind [MakotoPkg.m_simdutf8.sf_valid_pair]
+
+-- @goal simdutf8::valid_utf8#s9.invariant_preserved.6 sha256:a09ef4c739991a6cc0ab14ff85fd37750e1fcbddbc3ba5b5514ae5426869c021
+intros
+expose_names
+subst_vars
+by_cases ascii : Makoto.Seq.get x0_data t6_0 < 128
+· have room := of_decide_eq_true h23.symm
+  rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_neg (by omega)]
+  dsimp only
+  rw [dif_pos ascii, h135 (decide_eq_false (by omega))]
+· have nonascii : decide (Makoto.Seq.get x0_data t6_0 ≥ 128) = true := decide_eq_true (by omega)
+  have done : x3_pos = x0_stop := by
+    have upper := (h124 nonascii).2.1
+    have lower := of_decide_eq_false ((h132 nonascii).symm.trans (h133 nonascii))
+    omega
+  rw [h131 nonascii, h134 nonascii, done]
+  exact and_iff_right (by intro i hi; omega)
+
+-- @goal simdutf8::valid_utf8#s9.termination.1 sha256:64aa6e8f7f476a4157220dc36fa2ce8370659573c1772a9fdb5bf815d9773e5e
+intros
+expose_names
+rcases h37 with multi | ascii
+· have width := h67 multi
+  have stop := h121 multi
+  have done := of_decide_eq_false ((h132 multi).symm.trans (h133 multi))
+  rw [h134 multi]
+  omega
+· rw [h135 ascii]
+  omega
+
+-- @goal simdutf8::valid_utf8#s23.postcondition.7 sha256:3791f20afd8391526e2d34fb46030e396e7f12a51eb66c9c1b68b89bcdb37678
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+have room := of_decide_eq_true h23.symm
+have nonascii := of_decide_eq_true h36.symm
+rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_neg (by omega)]
+dsimp only
+rw [dif_neg (by omega)]
+have long := of_decide_eq_true h40.symm
+rw [dif_pos (by omega), h44 (by omega), show t6_0 + 1 - 1 = t6_0 by omega]
+exact (and_iff_right (by omega)).symm
+
+-- @goal simdutf8::valid_utf8#s30.postcondition.5 sha256:be28521d13cb6476647bebc2ec6cf30c9ea5bd4c83d5a7ea4efb0688accdb271
+intros
+grind [MakotoPkg.m_simdutf8.sf_valid_pair]
+
+-- @goal simdutf8::valid_utf8#s30.postcondition.7 sha256:f3444bcb7fb78504f5ff702fda17cdc9eb5d917273d6147f7d52a82b97fb1e2e
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+have room := of_decide_eq_true h23.symm
+have nonascii := of_decide_eq_true h36.symm
+rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_neg (by omega)]
+dsimp only
+rw [dif_neg (by omega)]
+have short := of_decide_eq_false h40.symm
+rw [dif_neg (by omega)]
+rw [dif_pos (by split <;> grind)]
+simp
+
+-- @goal simdutf8::valid_utf8#s43.postcondition.5 sha256:cbda5cc7c3833967c0fe4993a8c6c881bf9aefd4e57e638c67b8f8e2d0cb18d0
+intros
+grind [MakotoPkg.m_simdutf8.sf_valid_pair]
+
+-- @goal simdutf8::valid_utf8#s43.postcondition.7 sha256:2246fb75db0331a3cbadf4a5d014d2974dcf45574658b5ca9e18427000ab3a8c
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+have room := of_decide_eq_true h23.symm
+have nonascii := of_decide_eq_true h36.symm
+rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_neg (by omega)]
+dsimp only
+rw [dif_neg (by omega)]
+have short := of_decide_eq_false h40.symm
+rw [dif_neg (by omega)]
+have legal : 194 ≤ Makoto.Seq.get x0_data t6_0 ∧ Makoto.Seq.get x0_data t6_0 ≤ 244 := by grind
+have width : MakotoPkg.m_simdutf8.sf_trailing (Makoto.Seq.get x0_data t6_0) = x0_tail ∧ 0 < x0_tail := by
+  unfold MakotoPkg.m_simdutf8.sf_trailing
+  grind
+rw [dif_neg (by split <;> omega), width.1, dif_neg (by omega)]
+try dsimp only
+rw [dif_neg (by rw [dif_neg (by grind)]; simp)]
+simp
+
+-- @goal simdutf8::valid_utf8#s44.bounds.1 sha256:981fed658a28559dd23f1601dbbe78b756f3add2e715d284fef7d4245d34c41f
+intros
+expose_names
+have fit := of_decide_eq_false (h70.symm.trans h71)
+have width : 0 < x0_tail := by
+  rcases h51 with one | more
+  · rw [h66, h64 one, h52 one]
+    decide
+  · rw [h66, h65 more, h62 more]
+    rcases h55 more with two | three
+    · rw [h60 more two, h56 more two]
+      decide
+    · rw [h61 more three, h58 more three]
+      decide
+omega
+
+-- @goal simdutf8::valid_utf8#s76.postcondition.7 sha256:b8863b36ac8de8f5ad6c0753b7298d30ac3d1c809905610f22f9884d9d47f169
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+have room := of_decide_eq_true h23.symm
+have nonascii := of_decide_eq_true h36.symm
+rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_neg (by omega)]
+dsimp only
+rw [dif_neg (by omega)]
+have short := of_decide_eq_false h40.symm
+rw [dif_neg (by omega)]
+have legal : 194 ≤ Makoto.Seq.get x0_data t6_0 ∧ Makoto.Seq.get x0_data t6_0 ≤ 244 := by grind
+have width : MakotoPkg.m_simdutf8.sf_trailing (Makoto.Seq.get x0_data t6_0) = x0_tail ∧ 0 < x0_tail := by
+  unfold MakotoPkg.m_simdutf8.sf_trailing
+  grind
+rw [dif_neg (by split <;> omega), width.1, dif_neg (by omega)]
+try dsimp only
+rw [dif_neg (by
+  rw [dif_neg (by
+    rw [dif_pos (by grind)]
+    unfold MakotoPkg.m_simdutf8.sf_second_ok
+    grind)]
+  simp)]
+simp
+
+-- @goal simdutf8::valid_utf8#s78.invariant_entry.7 sha256:39d66a5c06a23ea5ef9f595a5ba0303c41596ab05997efa6bf0c0078ea2c34c3
+intros
+expose_names
+subst_vars
+have width : 0 < x0_tail ∧ (x0_tail = 1 → 194 ≤ Makoto.Seq.get x0_data t6_0 ∧ Makoto.Seq.get x0_data t6_0 ≤ 223) := by grind
+rw [show x0_pos = t6_0 by omega]
+have bounds := width.2 (by omega)
+omega
+
+-- @goal simdutf8::valid_utf8#s78.invariant_entry.8 sha256:d4fc7ff678fef8203127f3b316a7667d1cf4c35fd93d7601ea553499fb526c84
+intros
+expose_names
+subst_vars
+have room := of_decide_eq_true h23.symm
+have nonascii := of_decide_eq_true h36.symm
+rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_neg (by omega)]
+dsimp only
+rw [dif_neg (by omega)]
+have short := of_decide_eq_false h40.symm
+rw [dif_neg (by omega)]
+have legal : 194 ≤ Makoto.Seq.get x0_data t6_0 ∧ Makoto.Seq.get x0_data t6_0 ≤ 244 := by grind
+have width : MakotoPkg.m_simdutf8.sf_trailing (Makoto.Seq.get x0_data t6_0) = x0_tail ∧ 0 < x0_tail := by
+  unfold MakotoPkg.m_simdutf8.sf_trailing
+  grind
+rw [dif_neg (by split <;> omega), width.1, dif_neg (by omega)]
+try dsimp only
+have fits : t6_0 + 1 + x0_tail ≤ x0_end := by omega
+have second : MakotoPkg.m_simdutf8.sf_second_ok (Makoto.Seq.get x0_data t6_0) (Makoto.Seq.get x0_data (t6_0 + 1)) := by
+  unfold MakotoPkg.m_simdutf8.sf_second_ok
+  grind
+rw [dif_pos fits, dif_pos second]
+have both (p q : Prop) [Decidable p] :
+    (dite p (fun _ => q) (fun _ => False)) ↔ p ∧ q := by
+  by_cases hp : p <;> simp [hp]
+have asImp (p q : Prop) [Decidable p] :
+    (dite p (fun _ => q) (fun _ => True)) ↔ (p → q) := by
+  by_cases hp : p <;> simp [hp]
+simp only [both, asImp]
+
+-- @goal simdutf8::valid_utf8#s78.invariant_preserved.8 sha256:0bac01e43a08d6481c4656127026e043a2490f47318477f7d9e30fa03ba6f2d9
+intros
+expose_names
+subst_vars
+rw [h131]
+constructor
+· exact fun h => ⟨fun i hi => h.1 i (by omega), h.2⟩
+· intro h
+  refine ⟨?_, h.2⟩
+  intro i hi
+  by_cases head : i = t43_0
+  · subst i
+    grind
+  · exact h.1 i (by omega)
+
+-- @goal simdutf8::valid_utf8#s88.postcondition.5 sha256:66452ad3f066d2cab71ee713bb3b5535c6be5a2f248982d34db0dd1a96b22374
+intros
+expose_names
+have room := of_decide_eq_true (h132.symm.trans h133)
+have pos : t39_0 = x0_at + 1 := by omega
+rw [← pos]
+grind [MakotoPkg.m_simdutf8.sf_valid_pair]
+
+-- @goal simdutf8::valid_utf8#s88.postcondition.7 sha256:3d3b3c95ae62469454d279e2bb3441c53b6542969e7e2b61023373e5c686a208
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+rw [h131]
+constructor
+· simp
+· intro h
+  have bad := h.2.1 t39_0 ⟨by omega, of_decide_eq_true h132.symm⟩
+  grind
+
+-- @goal simdutf8::valid_utf8#s92.postcondition.7 sha256:13011199be3d4257f57c71f3e5d38ec5dba79b4f463b7a4a2feaf4c0165d142d
+intros
+expose_names
+subst_vars
+unfold MakotoPkg.m_simdutf8.sf_accepts
+have done : x1_pos = x0_end := by grind
+rw [h22, MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨h1.2.2, h16.1, h17.2⟩, dif_pos done]
+exact iff_of_true rfl ⟨⟨h2.1, by omega, h17.2.2⟩, trivial⟩

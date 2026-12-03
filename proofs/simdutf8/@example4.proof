@@ -1,0 +1,8 @@
+-- @goal simdutf8::@example4#d.example.1 sha256:fd1df1084bb6b8300b53b0db1edc209c7e9f40fad8096b27bc8c5e62a7b1b2c8
+ukehi_finite
+
+-- @goal simdutf8::@example4#d.example.2 sha256:2c41fb4a990a76623c8b0f805eb70b6c6e7c59ee7ffb4a078dd294f144623d4a
+intro h
+have bad := (h.2.2.2.2.1 (by decide +kernel)).mp rfl
+unfold MakotoPkg.m_simdutf8.sf_valid_pair at bad
+simp [makoto_seq] at bad

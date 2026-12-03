@@ -1,0 +1,9 @@
+-- @goal simdutf8::equal_mask#d.refinement.1 sha256:22ece375994eea28a80705dada5cdf42d626dd49eee946724c4834820261c7e0
+intros
+have bounds (a b : Int) :
+    0 ≤ 18446744073709551615 - Makoto.bor 64 false a b ∧
+    18446744073709551615 - Makoto.bor 64 false a b ≤ 18446744073709551615 := by
+  have h : 0 ≤ Makoto.bor 64 false a b ∧ Makoto.bor 64 false a b < 18446744073709551616 :=
+    Makoto.Word.bor_range 64 false a b
+  omega
+apply bounds

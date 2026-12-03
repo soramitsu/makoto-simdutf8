@@ -1,0 +1,46 @@
+-- @goal simdutf8::utf8_words#s2.invariant_preserved.2 sha256:724349baf5a82f204394e28b21c34d25f8c13309f0c6a0e2efa90fcdf4855b8f
+intros
+expose_names
+subst_vars
+have step := of_decide_eq_true h15.symm
+rw [h12, MakotoPkg.m_simdutf8.sf_scan, dif_pos ⟨⟨h1.2.2, h10⟩, by omega⟩,
+    dif_neg (by omega)]
+dsimp only [MakotoPkg.m_simdutf8.sf_full_word]
+rw [dif_pos (h115.mp (by simpa using h118))]
+
+-- @goal simdutf8::utf8_words#s53.postcondition.1 sha256:91dcbc0a412043d9006704976a306c1f241d1e429e211c1015aa33566cd78d7d
+intros
+expose_names
+subst_vars
+have step := of_decide_eq_true h15.symm
+rw [h12, MakotoPkg.m_simdutf8.sf_scan, dif_pos ⟨⟨h1.2.2, h10⟩, by omega⟩,
+    dif_neg (by omega)]
+dsimp only [MakotoPkg.m_simdutf8.sf_full_word]
+simp at h118
+rw [dif_neg (fun ok => by have := h115.mpr ok; simp [h118] at this)]
+simp
+
+-- @goal simdutf8::utf8_words#s60.invariant_entry.2 sha256:76fa83d5f0de05a7714706b6304f4b884ebfc7312c19ed8342755c4765413ba1
+intros
+expose_names
+subst_vars
+rw [MakotoPkg.m_simdutf8.sf_padded, dif_pos ⟨h1.2.2, by omega⟩, dif_pos (by omega)]
+
+-- @goal simdutf8::utf8_words#s60.invariant_preserved.2 sha256:9b0e5093ed9c2654b2264c7ea262d11a9711a02d9004bf43ced8f033762d8071
+intros
+expose_names
+subst_vars
+have step := of_decide_eq_true h25.symm
+conv =>
+  rhs
+  rw [MakotoPkg.m_simdutf8.sf_padded, dif_pos ⟨h1.2.2, by omega⟩, dif_neg (by omega)]
+rw [show x1_pos + (t51_0 - 1) + 1 = x1_pos + t51_0 by omega]
+
+-- @goal simdutf8::utf8_words#s73.postcondition.1 sha256:be0ec318a4fdcf5dcfd2b66eb31a8cea7950af20bf9a8229576b601d5765daaa
+intros
+expose_names
+subst_vars
+have stop := of_decide_eq_false h15.symm
+have finished := of_decide_eq_false h26
+rw [h27, h12, MakotoPkg.m_simdutf8.sf_scan, dif_pos ⟨⟨h1.2.2, h10⟩, by omega⟩,
+    dif_pos (by omega), show x1_pos + x1_i = x1_pos by omega]
